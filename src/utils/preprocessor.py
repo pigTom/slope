@@ -52,13 +52,15 @@ class DataPreprocessor:
         self.y_train_scaled = None
         self.y_test_scaled = None
     
-    def clean_data(self, features, targets):
+    def clean_data(self, features, targets, feature_names=None, target_names=None):
         """
         清洗数据，处理缺失值和异常值
         
         Args:
             features (np.ndarray): 特征矩阵
             targets (np.ndarray): 目标矩阵
+            feature_names (list): 特征名称列表
+            target_names (list): 目标名称列表
             
         Returns:
             tuple: 清洗后的(features, targets)
@@ -74,16 +76,29 @@ class DataPreprocessor:
         
         if feature_missing > 0:
             print(f"特征中发现 {feature_missing} 个缺失值，使用均值填充")
+            # 打印每个特征的缺失值详情
+            for i in range(features.shape[1]):
+                missing_indices = np.where(np.isnan(features[:, i]))[0]
+                if len(missing_indices) > 0:
+                    feature_name = feature_names[i] if feature_names else f"特征{i+1}"
+                    print(f"  {feature_name}: {len(missing_indices)}个缺失值，索引: {missing_indices.tolist()}")
             features = self.feature_imputer.fit_transform(features)
         
         if target_missing > 0:
             print(f"目标中发现 {target_missing} 个缺失值，使用均值填充")
+            # 打印每个目标的缺失值详情
+            for i in range(targets.shape[1]):
+                missing_indices = np.where(np.isnan(targets[:, i]))[0]
+                if len(missing_indices) > 0:
+                    target_name = target_names[i] if target_names else f"目标{i+1}"
+                    print(f"  {target_name}: {len(missing_indices)}个缺失值，索引: {missing_indices.tolist()}")
             targets = self.target_imputer.fit_transform(targets)
         
         # 检查异常值 (使用3σ准则)
         feature_outliers = 0
         target_outliers = 0
         
+        print("检查特征异常值...")
         for i in range(features.shape[1]):
             col_data = features[:, i]
             mean_val = np.mean(col_data)
@@ -92,9 +107,17 @@ class DataPreprocessor:
             outlier_count = np.sum(outlier_mask)
             if outlier_count > 0:
                 feature_outliers += outlier_count
+                feature_name = feature_names[i] if feature_names else f"特征{i+1}"
+                outlier_indices = np.where(outlier_mask)[0]
+                outlier_values = col_data[outlier_mask]
+                print(f"  {feature_name}: {outlier_count}个异常值")
+                print(f"    索引: {outlier_indices.tolist()}")
+                print(f"    异常值: {outlier_values.tolist()}")
+                print(f"    均值: {mean_val:.4f}, 标准差: {std_val:.4f}")
                 # 将异常值替换为均值
                 features[outlier_mask, i] = mean_val
         
+        print("检查目标异常值...")
         for i in range(targets.shape[1]):
             col_data = targets[:, i]
             mean_val = np.mean(col_data)
@@ -103,6 +126,13 @@ class DataPreprocessor:
             outlier_count = np.sum(outlier_mask)
             if outlier_count > 0:
                 target_outliers += outlier_count
+                target_name = target_names[i] if target_names else f"目标{i+1}"
+                outlier_indices = np.where(outlier_mask)[0]
+                outlier_values = col_data[outlier_mask]
+                print(f"  {target_name}: {outlier_count}个异常值")
+                print(f"    索引: {outlier_indices.tolist()}")
+                print(f"    异常值: {outlier_values.tolist()}")
+                print(f"    均值: {mean_val:.4f}, 标准差: {std_val:.4f}")
                 # 将异常值替换为均值
                 targets[outlier_mask, i] = mean_val
         
@@ -220,7 +250,7 @@ class DataPreprocessor:
                 raise ValueError("请先调用split_data方法分割数据")
             return (self.X_train, self.X_test, self.y_train, self.y_test)
     
-    def process_data(self, features, targets, clean=True, split=True, scale=True):
+    def process_data(self, features, targets, clean=True, split=True, scale=True, feature_names=None, target_names=None):
         """
         一站式数据预处理
         
@@ -230,6 +260,8 @@ class DataPreprocessor:
             clean (bool): 是否进行数据清洗
             split (bool): 是否分割数据
             scale (bool): 是否标准化数据
+            feature_names (list): 特征名称列表
+            target_names (list): 目标名称列表
             
         Returns:
             tuple: 预处理后的数据
@@ -238,7 +270,7 @@ class DataPreprocessor:
         
         # 数据清洗
         if clean:
-            features, targets = self.clean_data(features, targets)
+            features, targets = self.clean_data(features, targets, feature_names, target_names)
         
         # 数据分割
         if split:

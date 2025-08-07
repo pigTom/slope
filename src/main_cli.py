@@ -130,7 +130,8 @@ class SlopePredictionCLI:
             print("\n2. 数据预处理...")
             self.preprocessor = DataPreprocessor(test_size=0.2, scaler_type='standard')
             X_train, X_test, y_train, y_test = self.preprocessor.process_data(
-                features, targets, clean=True, split=True, scale=True
+                features, targets, clean=True, split=True, scale=True,
+                feature_names=self.feature_names, target_names=self.target_names
             )
             print(f"✓ 训练集: {X_train.shape}, 测试集: {X_test.shape}")
             
