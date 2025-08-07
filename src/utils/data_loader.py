@@ -84,10 +84,12 @@ class SlopeDataLoader:
             actual_columns = list(self.raw_data.columns)
             print(f"实际列名: {actual_columns}")
             
-            # 假设前6列是特征，后2列是目标（根据数据截图调整）
+            # 根据实际数据结构调整：前6列是输入特征，后2列是预测目标
             if len(actual_columns) >= 8:
-                feature_cols = actual_columns[1:7]  # 跳过序号列，取6个特征列
-                target_cols = actual_columns[7:9]   # 取最后2列作为目标
+                # 输入特征：单轴抗压强度、粘聚力、内摩擦角、边坡高度、CSMR值、GSI
+                feature_cols = actual_columns[1:7]  # 跳过序号列，取6个输入特征
+                # 预测目标：粘聚力(KPa)、内摩擦角(°)
+                target_cols = actual_columns[7:9]   # 取最后2列作为预测目标
             else:
                 raise ValueError(f"数据列数不足，期望至少8列，实际{len(actual_columns)}列")
             
@@ -120,9 +122,9 @@ class SlopeDataLoader:
         
         actual_columns = list(self.raw_data.columns)
         if len(actual_columns) >= 8:
-            return actual_columns[1:7]  # 返回特征列名
+            return actual_columns[1:7]  # 返回6个输入特征列名
         else:
-            return self.feature_columns
+            return self.feature_columns  # 返回所有6个特征
     
     def get_target_names(self):
         """
@@ -136,7 +138,7 @@ class SlopeDataLoader:
         
         actual_columns = list(self.raw_data.columns)
         if len(actual_columns) >= 8:
-            return actual_columns[7:9]  # 返回目标列名
+            return actual_columns[7:9]  # 返回预测目标列名（粘聚力、内摩擦角）
         else:
             return self.target_columns
     

@@ -62,6 +62,7 @@ slope/
 ├── docs/                   # 文档
 ├── build/                  # 构建文件
 ├── requirements.txt        # 依赖清单
+├── run_cli.py             # 命令行启动脚本
 └── README.md
 ```
 
@@ -100,6 +101,121 @@ slope/
 - **数据来源**：slope_data.xlsx
 - **数据用途**：训练和验证回归模型
 - **预期格式**：特征列 + 目标列
+
+## 安装依赖
+
+### 环境要求
+- Python 3.8 或更高版本
+- pip 包管理器
+
+### 安装Python包
+
+#### 方法一：使用requirements.txt（推荐）
+```bash
+# 克隆或下载项目后，在项目根目录执行：
+pip install -r requirements.txt
+```
+
+#### 方法二：手动安装主要依赖
+```bash
+# 核心科学计算库
+pip install numpy pandas scipy
+
+# 机器学习框架
+pip install scikit-learn tensorflow keras
+
+# 优化算法库
+pip install deap pyswarms
+
+# GUI界面库
+pip install ttkbootstrap
+
+# 数据处理
+pip install openpyxl xlrd
+
+# 可视化库
+pip install matplotlib seaborn
+
+# 其他工具
+pip install tqdm joblib
+```
+
+#### 方法三：使用conda（如果使用Anaconda）
+```bash
+conda install numpy pandas scikit-learn tensorflow matplotlib seaborn
+pip install ttkbootstrap openpyxl deap pyswarms
+```
+
+### 验证安装
+安装完成后，可以运行以下命令验证：
+```bash
+python -c "import numpy, pandas, sklearn, tensorflow, matplotlib, ttkbootstrap; print('✓ 所有依赖安装成功')"
+```
+
+## 快速开始
+
+### 1. 安装依赖
+```bash
+pip install -r requirements.txt
+```
+
+### 2. 运行程序
+
+#### GUI模式（推荐新手用户）
+```bash
+python src/main.py
+```
+
+#### 命令行模式（推荐高级用户）
+```bash
+python run_cli.py
+```
+
+### 3. 使用示例
+1. 选择算法（随机森林、遗传算法BP神经网络、CNN回归、PSO优化BP神经网络）
+2. 选择训练数据文件（默认：data/slope_data.xlsx）
+3. 等待模型训练完成
+4. 输入6个参数进行预测
+5. 查看预测结果
+
+## 使用方法
+
+### GUI模式
+```bash
+python src/main.py
+```
+
+### 命令行模式
+```bash
+python run_cli.py
+```
+
+命令行模式功能说明：
+1. **第一步**：选择算法模式（1-4种算法可选）
+2. **第二步**：选择训练数据文件（默认路径：data/slope_data.xlsx）
+3. **第三步**：自动训练模型并显示评估结果
+4. **第四步**：输入待预测的参数：
+   - 单轴抗压强度(MPa)
+   - 粘聚力(MPa)
+   - 内摩擦角(°)
+   - 边坡高度(m)
+   - CSMR值
+   - GSI
+5. **第五步**：输出预测结果：
+   - 粘聚力(KPa)
+   - 内摩擦角(°)
+
+### 输入参数说明
+- **单轴抗压强度**：岩石的单轴抗压强度，单位为MPa
+- **粘聚力**：岩石的粘聚力，单位为MPa
+- **内摩擦角**：岩石的内摩擦角，单位为度(°)
+- **边坡高度**：边坡的高度，单位为米(m)
+- **CSMR值**：连续边坡质量评级值，用于评估边坡稳定性
+- **GSI**：地质强度指标，用于岩体强度评估
+
+### 输出结果说明
+- **粘聚力(KPa)**：岩体的粘聚力，单位为KPa
+- **内摩擦角(°)**：岩体的内摩擦角，单位为度(°)
 
 
 

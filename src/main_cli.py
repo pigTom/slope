@@ -47,7 +47,7 @@ class SlopePredictionCLI:
         print("\n" + "="*60)
         print("          智能边坡稳定性预测系统 - 命令行版本")
         print("="*60)
-        print("本系统可以预测边坡的CSMR值和GSI指标")
+        print("本系统可以预测边坡的粘聚力和内摩擦角")
         print("="*60)
     
     def select_algorithm(self):
@@ -170,16 +170,18 @@ class SlopePredictionCLI:
         """第四步：获取用户输入"""
         print("\n第四步：输入待预测数据")
         print("-" * 40)
-        print("请输入以下参数:")
+        print("请输入以下6个参数:")
         
         input_data = {}
         
-        # 定义输入参数
+        # 定义输入参数（6个输入特征）
         input_params = [
-            ('单轴抗压强度(MPa)', '单轴抗压强度'),
-            ('粘聚力(MPa)', '粘聚力'),
-            ('内摩擦角(°)', '内摩擦角'),
-            ('边坡高度(m)', '边坡高度')
+            ('单轴抗压强度（MPa）', '单轴抗压强度'),
+            ('粘聚力', '粘聚力'),
+            ('内摩擦（°）角', '内摩擦角'),
+            ('边坡高度（m）', '边坡高度'),
+            ('CSMR值', 'CSMR值'),
+            ('GSI', 'GSI')
         ]
         
         for param_name, display_name in input_params:
@@ -211,10 +213,12 @@ class SlopePredictionCLI:
             # 构建输入特征向量
             input_features = []
             for param_name, _ in [
-                ('单轴抗压强度(MPa)', '单轴抗压强度'),
-                ('粘聚力(MPa)', '粘聚力'),
-                ('内摩擦角(°)', '内摩擦角'),
-                ('边坡高度(m)', '边坡高度')
+                ('单轴抗压强度（MPa）', '单轴抗压强度'),
+                ('粘聚力', '粘聚力'),
+                ('内摩擦（°）角', '内摩擦角'),
+                ('边坡高度（m）', '边坡高度'),
+                ('CSMR值', 'CSMR值'),
+                ('GSI', 'GSI')
             ]:
                 input_features.append(input_data[param_name])
             
@@ -241,10 +245,11 @@ class SlopePredictionCLI:
             for i, target_name in enumerate(self.target_names):
                 print(f"  {target_name}: {prediction_original[i]:.4f}")
             
-            # 特别显示CSMR值和GSI
+            # 特别显示预测结果
             if len(prediction_original) >= 2:
-                print(f"\n  CSMR值: {prediction_original[0]:.4f}")
-                print(f"  GSI: {prediction_original[1]:.4f}")
+                print(f"\n预测结果:")
+                print(f"  粘聚力(KPa): {prediction_original[0]:.4f}")
+                print(f"  内摩擦角(°): {prediction_original[1]:.4f}")
             
             return prediction_original
             
